@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickChat | WhatsApp Redirect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #007aff;
+      --whatsapp-green: #25D366;
+      --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      --text-main: #1d1d1f;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--text-main);
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+      transition: transform 0.3s ease;
+    }
+
+    .icon-header {
+      font-size: 3rem;
+      color: var(--whatsapp-green);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #86868b;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #86868b;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border: 1.5px solid #e5e5e7;
+      border-radius: 12px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary-color);
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .submit-btn:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-btn {
+      background: var(--whatsapp-green);
+      color: white;
+      margin-top: 15px;
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1eb956;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .error-msg {
+      color: #ff3b30;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon-header">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+  
+  <h3>Start Messaging</h3>
+  <p class="subtitle">Chat without saving the number</p>
+
+  <div class="input-group">
+    <i class="fas fa-globe"></i>
+    <input type="text" id="phone" placeholder="919876543210" autocomplete="off">
+  </div>
+
+  <button class="submit-btn" onclick="checkNumber()">
+    <i class="fas fa-paper-plane"></i> Verify Number
+  </button>
+
+  <p class="error-msg" id="error"></p>
+
+  <button class="whatsapp-btn" id="waBtn" onclick="openWhatsApp()">
+    <i class="fab fa-whatsapp"></i> Open in WhatsApp
+  </button>
+</div>
+
+<script>
+  let phoneNumber = "";
+
+  function checkNumber() {
+    const input = document.getElementById("phone").value.trim();
+    const error = document.getElementById("error");
+    const waBtn = document.getElementById("waBtn");
+
+    // Improved Regex: handles optional '+' and ensures 10-15 digits
+    const regex = /^\+?[0-9]{10,15}$/;
+
+    if (!regex.test(input)) {
+      error.innerHTML = '<i class="fas fa-exclamation-circle"></i> Invalid format (Need Country Code)';
+      waBtn.style.display = "none";
+      return;
+    }
+
+    error.innerText = "";
+    // Remove the '+' if present for the API URL
+    phoneNumber = input.replace('+', '');
+
+    // Show WhatsApp button with animation
+    waBtn.style.display = "flex";
+  }
+
+  function openWhatsApp() {
+    const url = `https://wa.me/${phoneNumber}`;
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
