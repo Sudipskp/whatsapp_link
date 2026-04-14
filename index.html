@@ -10,11 +10,17 @@
 
   <style>
     :root {
-      --primary-color: #007aff;
+      --primary-color: #007AFF;
       --whatsapp-green: #25D366;
-      --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      --whatsapp-dark: #0F8A5D;
+      --accent-teal: #00B4A0;
+      --accent-orange: #FF9500;
+      --bg-gradient: linear-gradient(135deg, #0F172A 0%, #0F4C3A 50%, #1a3a2f 100%);
       --text-main: #1d1d1f;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --text-light: #86868b;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      --shadow-glow: 0 0 20px rgba(37, 211, 102, 0.2);
+      --card-border: rgba(37, 211, 102, 0.15);
     }
 
     body {
@@ -26,35 +32,79 @@
       align-items: center;
       height: 100vh;
       color: var(--text-main);
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(37, 211, 102, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(0, 180, 160, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-wrapper {
+      position: relative;
+      z-index: 1;
     }
 
     .card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       padding: 40px 30px;
       border-radius: 20px;
-      box-shadow: var(--shadow);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow), 
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
       text-align: center;
       width: 100%;
       max-width: 350px;
-      transition: transform 0.3s ease;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow), 
+                  var(--shadow-glow),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transform: translateY(-4px);
     }
 
     .icon-header {
-      font-size: 3rem;
+      font-size: 3.5rem;
       color: var(--whatsapp-green);
       margin-bottom: 20px;
+      filter: drop-shadow(0 4px 12px rgba(37, 211, 102, 0.3));
+      animation: iconPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
 
     h3 {
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
-      font-size: 1.4rem;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--whatsapp-green) 0%, var(--accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
     }
 
     p.subtitle {
-      font-size: 0.9rem;
-      color: #86868b;
+      font-size: 0.95rem;
+      color: var(--text-light);
       margin-bottom: 25px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
     }
 
     .input-group {
@@ -67,7 +117,13 @@
       left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      color: #86868b;
+      color: var(--text-light);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .input-group:focus-within i {
+      color: var(--accent-teal);
+      transform: translateY(-50%) scale(1.1);
     }
 
     input {
@@ -78,11 +134,18 @@
       font-size: 1rem;
       box-sizing: border-box;
       outline: none;
-      transition: border-color 0.2s;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #f9fafb;
     }
 
     input:focus {
-      border-color: var(--primary-color);
+      border-color: var(--accent-teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 180, 160, 0.1);
+    }
+
+    input::placeholder {
+      color: #c7c7cc;
     }
 
     button {
@@ -95,32 +158,62 @@
       border: none;
       border-radius: 12px;
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      letter-spacing: 0.3px;
     }
 
     .submit-btn {
-      background: var(--primary-color);
+      background: linear-gradient(135deg, var(--accent-teal) 0%, var(--whatsapp-green) 100%);
       color: white;
+      box-shadow: 0 4px 15px rgba(0, 180, 160, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
     }
 
     .submit-btn:hover {
-      background: #0056b3;
-      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--whatsapp-dark) 0%, var(--whatsapp-green) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
     }
 
     .whatsapp-btn {
-      background: var(--whatsapp-green);
+      background: linear-gradient(135deg, var(--whatsapp-green) 0%, #20C454 100%);
       color: white;
       margin-top: 15px;
       display: none;
-      animation: fadeIn 0.4s ease forwards;
+      animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
     }
 
     .whatsapp-btn:hover {
-      background: #1eb956;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+      background: linear-gradient(135deg, #1eb956 0%, #19A84B 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-btn:active {
+      transform: translateY(-1px);
     }
 
     .error-msg {
@@ -128,16 +221,46 @@
       font-size: 0.85rem;
       margin-top: 10px;
       min-height: 20px;
+      animation: errorShake 0.3s ease;
+      font-weight: 500;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 35px 25px;
+        max-width: 90%;
+      }
+
+      h3 {
+        font-size: 1.3rem;
+      }
+
+      .icon-header {
+        font-size: 3rem;
+      }
     }
   </style>
 </head>
 <body>
 
+<div class="card-wrapper">
 <div class="card">
   <div class="icon-header">
     <i class="fab fa-whatsapp"></i>
@@ -161,6 +284,7 @@
     <i class="fab fa-whatsapp"></i> Open in WhatsApp
   </button>
 </div>
+</div>
 
 <script>
   let phoneNumber = "";
@@ -176,6 +300,8 @@
     if (!regex.test(input)) {
       error.innerHTML = '<i class="fas fa-exclamation-circle"></i> Invalid format (Need Country Code)';
       waBtn.style.display = "none";
+      error.style.animation = 'none';
+      setTimeout(() => { error.style.animation = ''; }, 10);
       return;
     }
 
